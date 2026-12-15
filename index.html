@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokédex</title>
+    <link rel="icon" href="./assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./api.js" defer></script>
+    <script src="./templates.js" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main class="pokedex" data-id="content">
+      <header class="page-header">
+        <img class="logo" src="./assets/pokemon.svg" alt="Pokémon" height="60" />
+        <h1>Pokédex</h1>
+        <form class="search" id="searchForm" role="search">
+          <label class="sr-only" for="search">Pokémon name (at least 3 characters)</label>
+          <input id="search" data-id="search-input" type="search" placeholder="Pokémon" minlength="3" autocomplete="off" />
+          <button type="submit" data-id="search-button" aria-label="Search Pokémon" disabled>Search</button>
+        </form>
+        <div class="type-filter">
+          <label for="filter">Type</label>
+          <select id="filter">
+            <option value="">All types</option>
+          </select>
+        </div>
+      </header>
+
+      <p class="status" id="status" role="status"></p>
+      <ul class="pokemon-grid" id="grid" aria-label="Pokémon"></ul>
+      <div id="gridMessage" aria-live="polite"></div>
+      <div id="pageLoading"></div>
+      <button class="load-more" type="button" data-id="load-more-button" aria-label="Load more Pokémon" disabled>Load More</button>
+    </main>
+
+    <dialog class="pokemon-dialog" data-id="dialog" aria-label="Pokémon details">
+      <div class="detail">
+        <nav class="dialog-controls" aria-label="Pokémon navigation">
+          <button type="button" data-id="close-dialog-button" aria-label="Close Pokémon details" autofocus>×</button>
+          <div class="dialog-arrows">
+            <button type="button" data-id="prev-button" aria-label="Previous Pokémon">‹</button>
+            <button type="button" data-id="next-button" aria-label="Next Pokémon">›</button>
+          </div>
+        </nav>
+        <div id="pokemonDetails" data-id="overlay-pokemon-name"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
